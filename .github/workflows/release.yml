@@ -11,6 +11,8 @@ permissions:
 jobs:
   build-android:
     name: Build Android APK
+    # Skipped until the repository variable APP_URL points at your server
+    if: vars.APP_URL != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Source
