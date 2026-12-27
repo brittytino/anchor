@@ -75,6 +75,8 @@ Everything is in [`.env.example`](../.env.example). Without its settings a featu
 
 Each production build runs the migrations. Preview builds don't, so give them their own database or turn them off. For a database from version 0.x, follow [the upgrade steps](#from-version-0x) first; until then the build stops without changing it.
 
+Without `DATABASE_URL`, the deployment shows only the public pages and the crisis lines. Sign-up and sign-in lead to the setup guide.
+
 Vercel can't host the live chat server. Without one, chat still works and checks for new messages every few seconds.
 
 ## Live chat on a different host

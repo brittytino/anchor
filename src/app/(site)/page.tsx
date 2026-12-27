@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PodRing } from '@/components/PodRing';
 import { buttonStyles } from '@/components/ui/button';
+import { siteOnly } from '@/lib/env';
 import { REPO } from '@/lib/site';
 
 const SAMPLE = [
@@ -21,14 +22,14 @@ export default function Home() {
             Join a small pod of people working on the same thing. Check in once a day, talk when it’s hard, and stay anonymous.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/register" className={buttonStyles({ size: 'lg' })}>
-              Find your pod
+            <Link href={siteOnly() ? '/docs' : '/register'} className={buttonStyles({ size: 'lg' })}>
+              {siteOnly() ? 'Run your own' : 'Find your pod'}
             </Link>
             <a href={REPO} className={buttonStyles({ size: 'lg', variant: 'outline' })}>
               View the source
             </a>
           </div>
-          <p className="mt-4 text-ink-soft">Free and open source. No ads or trackers.</p>
+          <p className="mt-4 text-ink-soft">{siteOnly() ? 'This is the project’s website. Set up PodLink on your own server to start a pod.' : 'Free and open source. No ads or trackers.'}</p>
         </div>
         <PodRing members={SAMPLE} className="mx-auto w-full max-w-md">
           <strong className="font-display text-5xl sm:text-6xl">4/5</strong>

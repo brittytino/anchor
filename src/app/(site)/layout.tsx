@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { buttonStyles } from '@/components/ui/button';
+import { siteOnly } from '@/lib/env';
 import { REPO } from '@/lib/site';
 
 const FOOTER = [
@@ -32,9 +33,15 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <Link href="/crisis" className={buttonStyles({ variant: 'danger', size: 'sm' })}>
             Crisis lines
           </Link>
-          <Link href="/login" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
-            Sign in
-          </Link>
+          {siteOnly() ? (
+            <Link href="/docs" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
+              Run your own
+            </Link>
+          ) : (
+            <Link href="/login" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
+              Sign in
+            </Link>
+          )}
         </nav>
       </header>
       <main id="main">{children}</main>

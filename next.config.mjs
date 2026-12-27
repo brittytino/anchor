@@ -28,6 +28,13 @@ const contentSecurityPolicy = [
   .map((rule) => rule.replace(/\s+/g, ' ').trim())
   .join('; ');
 
+// A Vercel deployment without a database is only the public website. Same rule as siteOnly() in src/lib/env.ts.
+const siteOnly = Boolean(process.env.VERCEL) && !process.env.DATABASE_URL?.trim();
+const needsAccount = [
+  'login', 'register', 'forgot-password', 'reset-password', 'verify-email', 'onboarding', 'join',
+  'dashboard', 'pod', 'progress', 'toolkit', 'leaderboard', 'settings', 'admin',
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
@@ -60,7 +67,9 @@ const nextConfig = {
 
   // Pages from version 1 that people may still have links to
   async redirects() {
+    const setup = siteOnly ? needsAccount.map((page) => [`/${page}/:path*`, '/docs']) : [];
     return [
+      ...setup,
       ['/how-it-works', '/features'],
       ['/help', '/faq'],
       ['/gdpr', '/privacy'],
