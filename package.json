@@ -1,6 +1,6 @@
 {
   "name": "podlink",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Open-source, self-hostable accountability pods: small groups that check in daily and show up for each other.",
   "license": "MIT",
