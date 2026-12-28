@@ -66,7 +66,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             </li>
           </ul>
           <p className="mt-6 max-w-2xl text-sm text-ink-soft">
-            PodLink is peer support, not medical care or an emergency service. Created and maintained by Tino Britty J. Open source under the MIT license.
+            PodLink is peer support, not medical care or an emergency service. Created and maintained by <a href="https://tinobritty.in" className="underline">Tino Britty J</a>. Open source under the MIT license.
           </p>
         </div>
       </footer>
