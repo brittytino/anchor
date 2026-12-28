@@ -24,19 +24,23 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <Logo />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
-          <Link href="/features" className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'hidden md:inline-flex' })}>
-            How it works
-          </Link>
-          <a href={REPO} className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'hidden md:inline-flex' })}>
-            GitHub
-          </a>
+          {!siteOnly() && (
+            <>
+              <Link href="/features" className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'hidden md:inline-flex' })}>
+                How it works
+              </Link>
+              <a href={REPO} className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'hidden md:inline-flex' })}>
+                GitHub
+              </a>
+            </>
+          )}
           <Link href="/crisis" className={buttonStyles({ variant: 'danger', size: 'sm' })}>
             Crisis lines
           </Link>
           {siteOnly() ? (
-            <Link href="/docs" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
-              Run your own
-            </Link>
+            <a href={REPO} className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
+              GitHub
+            </a>
           ) : (
             <Link href="/login" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
               Sign in
@@ -48,7 +52,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <footer className="mt-24 border-t">
         <div className="mx-auto max-w-6xl px-5 py-10">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {FOOTER.map(([name, href]) => (
+            {(siteOnly() ? [['Crisis lines', '/crisis']] : FOOTER).map(([name, href]) => (
               <li key={href}>
                 <Link href={href} className="font-medium hover:underline">
                   {name}

@@ -22,14 +22,22 @@ export default function Home() {
             Join a small pod of people working on the same thing. Check in once a day, talk when it’s hard, and stay anonymous.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={siteOnly() ? '/docs' : '/register'} className={buttonStyles({ size: 'lg' })}>
-              {siteOnly() ? 'Run your own' : 'Find your pod'}
-            </Link>
-            <a href={REPO} className={buttonStyles({ size: 'lg', variant: 'outline' })}>
-              View the source
-            </a>
+            {siteOnly() ? (
+              <a href={REPO} className={buttonStyles({ size: 'lg' })}>
+                Get it on GitHub
+              </a>
+            ) : (
+              <>
+                <Link href="/register" className={buttonStyles({ size: 'lg' })}>
+                  Find your pod
+                </Link>
+                <a href={REPO} className={buttonStyles({ size: 'lg', variant: 'outline' })}>
+                  View the source
+                </a>
+              </>
+            )}
           </div>
-          <p className="mt-4 text-ink-soft">{siteOnly() ? 'This is the project’s website. Set up PodLink on your own server to start a pod.' : 'Free and open source. No ads or trackers.'}</p>
+          <p className="mt-4 text-ink-soft">{siteOnly() ? 'Free and open source. Set it up on your own server to start a pod.' : 'Free and open source. No ads or trackers.'}</p>
         </div>
         <PodRing members={SAMPLE} className="mx-auto w-full max-w-md">
           <strong className="font-display text-5xl sm:text-6xl">4/5</strong>
@@ -78,9 +86,9 @@ export default function Home() {
         <p className="mt-3 max-w-2xl text-lg text-ink-soft">
           A school, a clinic, a recovery group or a family can host PodLink on one small server. No paid services or API keys are needed.
         </p>
-        <Link href="/docs" className={buttonStyles({ variant: 'outline', size: 'lg', className: 'mt-6' })}>
+        <a href={siteOnly() ? `${REPO}#readme` : '/docs'} className={buttonStyles({ variant: 'outline', size: 'lg', className: 'mt-6' })}>
           How to run your own
-        </Link>
+        </a>
       </section>
     </>
   );

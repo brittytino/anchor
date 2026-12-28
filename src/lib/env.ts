@@ -22,8 +22,8 @@ export const cloudinaryEnabled = () => has('CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_
 export const uploadsDir = () => process.env.UPLOADS_DIR || (process.env.VERCEL ? null : './data/uploads');
 export const uploadsEnabled = () => cloudinaryEnabled() || uploadsDir() !== null;
 /**
- * True on a Vercel deployment without a database. It shows the public pages and crisis lines,
- * and sends everything that needs an account to the setup guide (see next.config.mjs).
+ * True on a Vercel deployment without a database. It shows the landing page and crisis lines,
+ * and sends everything else to the GitHub repository (see next.config.mjs).
  */
 export const siteOnly = () => Boolean(process.env.VERCEL) && !has('DATABASE_URL');
 export const signupsOpen = () => process.env.DISABLE_SIGNUPS !== 'true';
